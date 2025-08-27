@@ -7,17 +7,22 @@ import { useEffect, useState } from "react";
 
 export default function Courses() {
     const [courses, setCourses] = useState<Array<Course>>([]);
+    const [loading, setLoading] = useState<boolean>(true)
 
     useEffect(() => {
-        ( async () => {
-            setCourses(await fetchCourses());
-        } )()
+        setTimeout(
+            async () => {
+                setCourses(await fetchCourses());
+                setLoading(false)
+            },
+            2000
+        );
     }, []);
 
     return (
         <div className="px-3 py-2 gap-3 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
             {courses.map((course) => (
-                <CourseCard course={course} key={course.id} />
+                <CourseCard key={course.id} course={course} />
             ))}
         </div>
     );
