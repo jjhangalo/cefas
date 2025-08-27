@@ -3,6 +3,7 @@
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 
 interface Navigation {
@@ -47,10 +48,12 @@ export default function Example() {
                     <div className="flex flex-1 items-center justify-center md:items-center md:justify-between">
                         <div className="flex shrink-0 items-center">
                             <Link href="/">
-                                <img
+                                <Image
                                     alt="Centro de Formação São Domingos"
                                     src="/logo.png"
                                     className="h-37 w-auto"
+                                    width={100}
+                                    height={100}
                                 />
                             </Link>
                         </div>
