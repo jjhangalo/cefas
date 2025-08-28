@@ -2,6 +2,7 @@
 
 import { Disclosure, DisclosureButton, DisclosurePanel } from "@headlessui/react";
 import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -32,7 +33,6 @@ export default function Example() {
         >
             <div className="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
                 <div className="relative flex h-16 items-center justify-between">
-                    {/* Botão mobile até md */}
                     <div className="absolute inset-y-0 left-0 flex items-center md:hidden">
                         <DisclosureButton
                             className="group relative inline-flex items-center justify-center rounded-md p-2 text-gray-700 hover:bg-gray-200/5 hover:text-white focus:outline-2 focus:-outline-offset-1 focus:outline-indigo-500">
@@ -43,14 +43,15 @@ export default function Example() {
                         </DisclosureButton>
                     </div>
 
-                    {/* Logo e links */}
                     <div className="flex flex-1 items-center justify-center md:items-center md:justify-between">
                         <div className="flex shrink-0 items-center">
                             <Link href="/">
-                                <img
+                                <Image
                                     alt="Centro de Formação São Domingos"
                                     src="/logo.png"
                                     className="h-37 w-auto"
+                                    width={100}
+                                    height={100}
                                 />
                             </Link>
                         </div>
@@ -61,6 +62,7 @@ export default function Example() {
                                         key={item.name}
                                         href={item.href}
                                         aria-current={item.current(path) ? "page" : undefined}
+                                        aria-selected={item.current(path)}
                                         className={classNames(
                                             item.current(path)
                                                 ? "bg-gray-950/50 text-white"
