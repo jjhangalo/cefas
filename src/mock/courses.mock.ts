@@ -128,3 +128,55 @@ export const courses: Course[] = [
         cover: "/image/cefas.png"
     },
 ]
+
+export const highlightedCourse: Course[] = [
+    {
+        id: 1,
+        name: "Informática na Óptica do Utilizador",
+        description: "Curso de informática",
+        price: 20_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 2,
+        name: "Excel Avançado",
+        description: "Curso de excel avançado",
+        price: 30_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 3,
+        name: "Inglês",
+        description: "Curso de Inglês",
+        price: 10_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 10,
+        name: "Contabilidade",
+        description: "Curso de contabilidade",
+        price: 40_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 12,
+        name: "Secretariado",
+        description: "Curso de secretariado",
+        price: 40_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 13,
+        name: "Base de Dados",
+        description: "Curso de base de dados",
+        price: 40_000,
+        cover: "/image/cefas.png"
+    },
+    {
+        id: 14,
+        name: "Fundamentos de Java",
+        description: "Curso de fundamentos de Java",
+        price: 50_000,
+        cover: "/image/cefas.png"
+    },
+];
