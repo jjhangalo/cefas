@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function Team() {
     return (
-        <div>
+        <div className="page">
            <h3>Equipa São Domingos</h3>
        </div>
     );

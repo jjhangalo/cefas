@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function Blog() {
     return (
-        <div>
+        <div className="page">
             <h3>Blog São Domingos</h3>
         </div>
     );

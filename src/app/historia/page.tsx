@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function History() {
     return (
-        <div>
+        <div className="page">
            <h3>História São Domingos</h3>
        </div>
     );
