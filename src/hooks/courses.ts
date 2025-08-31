@@ -1,8 +1,8 @@
 "use server";
 
-import { courses } from "@/mock/courses.mock";
 import Course from "@/types/course";
+import {highlightedCourse} from "@/mock/courses.mock";
 
 export async function fetchCourses(): Promise<Array<Course>> {
-    return courses;
+    return highlightedCourse;
 }
