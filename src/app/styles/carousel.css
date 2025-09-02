@@ -1,0 +1,22 @@
+.carousel-card-details {
+    display: grid;
+    grid-template-areas:
+            "n n n n n n n n n"
+            "d d d d d d d d d"
+            "d d d d d d d d d"
+            "d d d d d d d d d"
+            "b b b b b b b b b";
+}
+
+.carousel-card-detail-name {
+    grid-area: n;
+}
+
+.carousel-card-detail-desc {
+    grid-area: d;
+}
+
+.carousel-card-detail-button {
+    grid-area: b;
+    @apply py-2 w-full;
+}

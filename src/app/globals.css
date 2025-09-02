@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import url('styles/carousel.css');
 
 :root {
     --background: #ffffff;
