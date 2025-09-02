@@ -92,7 +92,7 @@ export const CourseCarousel = memo(function CourseCarousel(
     }
 
     return (
-        <section className="py-16 page-bg">
+        <section id="cursos-destaque" className="py-16 page-bg">
             <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center mb-8">
                     <div>
@@ -163,7 +163,7 @@ export const CourseCarousel = memo(function CourseCarousel(
                 {showAllLink && (
                     <div className="text-center mt-8">
                         <Link
-                            href="/cursos"
+                            href="/cursos/tudo"
                             className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium transition-colors duration-200">
                             Ver todos os cursos
                             <ChevronRight className="ml-1 h-4 w-4"/>

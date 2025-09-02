@@ -35,7 +35,7 @@ export default function Courses() {
                             Ver cursos em destaque
                         </Link>
                         <Link
-                            href="#"
+                            href="/cursos/tudo"
                             className="title border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:text-blue-600 transition-colors duration-200">
                             Ver todos os cursos
                         </Link>
