@@ -4,4 +4,5 @@ export default interface Course {
     description: string;
     price: number;
     cover: string;
+    teachers: Teacher[]
 }
