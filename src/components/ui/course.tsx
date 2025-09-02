@@ -92,7 +92,7 @@ export const CourseCarousel = memo(function CourseCarousel(
     }
 
     return (
-        <section className="py-16 bg-gray-50">
+        <section className="py-16 page-bg">
             <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center mb-8">
                     <div>
@@ -145,7 +145,7 @@ export const CourseCarousel = memo(function CourseCarousel(
                                     <h3 className="text-xl font-semibold text-gray-900 line-clamp-2">
                                         {course.name}
                                     </h3>
-                                    <p className="text-gray-600 line-clamp-3">
+                                    <p className="text-gray-600 font-medium line-clamp-3">
                                         {course.description}
                                     </p>
                                 </div>

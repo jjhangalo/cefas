@@ -17,8 +17,8 @@ export default function Courses() {
     };
 
     return (
-        <div className="min-h-screen bg-gray-50">
-            <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+        <div className="min-h-screen">
+            <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-30">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 className="text-4xl md:text-6xl font-bold mb-6 title">
                         Nossos melhores cursos
@@ -43,9 +43,9 @@ export default function Courses() {
                 </div>
             </section>
 
-            <CourseCarousel courses={highlightedCourse} title={"Cursos mais procurados"}/>
+            <CourseCarousel courses={highlightedCourse} title="Cursos mais procurados"/>
 
-            <section className="py-20 bg-gray-50">
+            <section className="py-20 page-bg">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="text-center mb-12">
                         <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
