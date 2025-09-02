@@ -1,4 +1,4 @@
-import Testimonial from "@/types/testimonial";
+import Testimonial from "@/type/testimonial";
 
 export const testimonials: Testimonial[] = [
     {

@@ -1,4 +1,4 @@
-import Course from "@/types/course";
+import Course from "@/type/course";
 import Image from "next/image";
 import Link from "next/link";
 import {memo, useCallback, useRef} from "react";
