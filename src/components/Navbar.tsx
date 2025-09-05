@@ -19,7 +19,6 @@ export default function Example() {
         <header className="bg-white shadow-lg sticky top-0 z-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center py-4">
-                    {/* Logotype */}
                     <div>
                         <Link href="/">
                             <GraduationCap className="h-8 w-8 text-blue-600"/>
@@ -30,7 +29,6 @@ export default function Example() {
                         </Link>
                     </div>
 
-                    {/* Desktop Navigation */}
                     <nav className="hidden sm:flex space-x-2">
                         {navigation.map((item, index) => (
                             <Link
