@@ -21,7 +21,7 @@ export default function Example() {
                 <div className="flex justify-between items-center py-4">
                     <div>
                         <Link href="/">
-                            <GraduationCap className="h-8 w-8 text-blue-600"/>
+                            <GraduationCap className="h-8 w-8 text-amber-500"/>
                             <div>
                                 <h1 className="text-xl font-bold text-gray-900">São Domingos</h1>
                                 <p className="text-xs text-gray-600">Centro de Formação</p>
@@ -34,8 +34,8 @@ export default function Example() {
                             <Link
                                 key={index}
                                 href={item.href}
-                                className={`hover:text-blue-600 hover:bg-gray-200 font-medium transition-colors duration-200 px-6 py-2 rounded-lg ${item.current(
-                                    path) ? "bg-gray-200 text-blue-600" : "text-gray-700"}`}
+                                className={`hover:text-amber-500 hover:bg-gray-200 font-medium transition-colors duration-200 px-6 py-2 rounded-lg ${item.current(
+                                    path) ? "bg-gray-200 text-orange-700" : "text-gray-700"}`}
                             >
                                 {item.name}
                             </Link>
@@ -46,7 +46,7 @@ export default function Example() {
                     <div className="hidden md:block">
                         <a
                             href="#"
-                            className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium"
+                            className="primary-button px-6 py-2 rounded-lg transition-colors duration-200 font-medium"
                         >
                             Começar
                         </a>
@@ -55,7 +55,7 @@ export default function Example() {
                     {/* Mobile menu button */}
                     <button
                         onClick={toggleMenu}
-                        className="md:hidden p-2 rounded-md text-gray-700 hover:text-blue-600 hover:bg-gray-100 transition-colors duration-200"
+                        className="md:hidden p-2 rounded-md text-gray-700 hover:text-amber-500 hover:bg-gray-100 transition-colors duration-200"
                     >
                         {isMenuOpen ? <X className="h-6 w-6"/> : <Menu className="h-6 w-6"/>}
                     </button>
@@ -69,7 +69,7 @@ export default function Example() {
                                 <Link
                                     key={index}
                                     href={item.href}
-                                    className="text-gray-700 hover:text-blue-600 transition-colors duration-200 font-medium"
+                                    className="text-gray-700 hover:text-amber-500 transition-colors duration-200 font-medium"
                                 >
                                     {item.name}
                                 </Link>
