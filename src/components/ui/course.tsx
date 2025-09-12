@@ -1,9 +1,10 @@
 import Course from "@/type/course";
 import Image from "next/image";
 import Link from "next/link";
-import {memo, useRef} from "react";
+import {memo, useCallback, useRef} from "react";
 import {ChevronLeft, ChevronRight} from "lucide-react";
 import {formatPrice} from "@/util/numbers";
+import {wait} from "next/dist/lib/wait";
 
 
 export const CourseCardSkeleton = memo(function CourseCardSkeleton() {
@@ -32,11 +33,10 @@ export const CourseCardSkeleton = memo(function CourseCardSkeleton() {
 export const CourseCard = memo(function CourseCard(
     {course}: { course: Course; }
 ) {
-
     return (
         <div
-            className="flex-none w-60 bg-white card-shape overflow-hidden">
-            <div className="relative h-48 bg-gradient-to-br from-blue-500 to-blue-700">
+            className="flex-none w-60 bg-white shadow-xs hover:shadow-xl card-shape overflow-hidden">
+            <div className="relative h-48 bg-gradient-to-br from-amber-500 to-amber-700">
                 <Image
                     src={course.cover}
                     alt={course.name}
@@ -61,7 +61,7 @@ export const CourseCard = memo(function CourseCard(
 
                 <Link
                     href={`/cursos/${course.id}`}
-                    className="py-3 px-4 w-full text-center bg-blue-600 text-white card-shape hover:bg-blue-700 transition-colors duration-200 font-medium">
+                    className="py-3 px-4 w-full text-center primary-button card-shape transition-colors duration-200 font-medium">
                     Ver Detalhes
                 </Link>
             </div>
@@ -85,7 +85,7 @@ export const CourseCarousel = memo(function CourseCarousel(
     }
 
     return (
-        <section id="cursos-destaque" className="py-16 page-bg">
+        <section id="cursos-destaque" className="py-16 bg-gradient-to-br from-amber-50 to-amber-100">
             <div className="max-w-7xl px-4 sm:px-6 lg:px-8">
                 <div className="flex justify-between items-center mb-8">
                     <div>
@@ -101,12 +101,12 @@ export const CourseCarousel = memo(function CourseCarousel(
                     <div className="hidden md:flex space-x-2">
                         <button
                             onClick={scrollLeft}
-                            className="p-2 bg-white text-gray-600 hover:text-blue-600">
+                            className="p-2 bg-white text-gray-600 hover:text-amber-600">
                             <ChevronLeft className="h-5 w-5"/>
                         </button>
                         <button
                             onClick={scrollRight}
-                            className="p-2 bg-white text-gray-600 hover:text-blue-600">
+                            className="p-2 bg-white text-gray-600 hover:text-amber-600">
                             <ChevronRight className="h-5 w-5"/>
                         </button>
                     </div>
@@ -119,6 +119,15 @@ export const CourseCarousel = memo(function CourseCarousel(
                     {courses.map((course) => (
                         <CourseCard key={course.id} course={course}/>
                     ))}
+                    <div
+                        className="flex-none w-60 bg-white shadow-xs hover:shadow-xl card-shape overflow-hidden">
+                        <div className="flex justify-center items-center h-full">
+                            <Link href="/cursos/tudo" className="inline-flex items-center text-xl">
+                                Todos os cursos
+                                <ChevronRight className="ml-1 h-6 w-6"/>
+                            </Link>
+                        </div>
+                    </div>
                 </div>
 
                 {showAllLink && (

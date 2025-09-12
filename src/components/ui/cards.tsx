@@ -76,7 +76,7 @@ export const TestimonialCard = memo(
                     <h4 className="font-semibold text-gray-900">
                         {testimonial.name}
                     </h4>
-                    <p className="text-sm text-blue-600">
+                    <p className="text-sm text-amber-700">
                         {testimonial.course}
                     </p>
                 </div>
