@@ -10,7 +10,7 @@ export default function Home() {
 
     return (
         <div className="min-h-screen">
-            <section id="inicio" className="bg-gradient-to-br from-blue-50 to-indigo-100 py-20">
+            <section id="inicio" className="py-15">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-2 gap-12 items-center">
                         {/* Content */}
@@ -18,7 +18,7 @@ export default function Home() {
                             <div className="space-y-4">
                                 <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
                                     Transforme seu
-                                    <span className="text-blue-600 block">Futuro Profissional</span>
+                                    <span className="text-amber-300 block">Futuro Profissional</span>
                                 </h1>
                                 <p className="text-xl text-gray-600 leading-relaxed">
                                     No Centro de Formação São Domingos, oferecemos cursos profissionais
@@ -30,32 +30,31 @@ export default function Home() {
                             <div className="grid grid-cols-3 gap-6">
                                 <div className="text-center">
                                     <div className="flex justify-center mb-2">
-                                        <ClockFading className="h-8 w-8 text-blue-600"/>
+                                        <ClockFading className="h-8 w-8 text-amber-700"/>
                                     </div>
                                     <div className="text-2xl font-bold text-gray-900">20+</div>
                                     <div className="text-sm text-gray-600">Anos de Experiência</div>
                                 </div>
                                 <div className="text-center">
                                     <div className="flex justify-center mb-2">
-                                        <Users className="h-8 w-8 text-blue-600"/>
+                                        <Users className="h-8 w-8 text-amber-700"/>
                                     </div>
                                     <div className="text-2xl font-bold text-gray-900">{formatNumber(10000)}+</div>
                                     <div className="text-sm text-gray-600">Alunos Formados</div>
                                 </div>
                                 <div className="text-center">
                                     <div className="flex justify-center mb-2">
-                                        <Award className="h-8 w-8 text-blue-600"/>
+                                        <Award className="h-8 w-8 text-amber-700"/>
                                     </div>
                                     <div className="text-2xl font-bold text-gray-900">95%</div>
                                     <div className="text-sm text-gray-600">Taxa de Emprego</div>
                                 </div>
                             </div>
 
-                            {/* CTA Buttons */}
                             <div className="flex flex-col sm:flex-row gap-4">
                                 <a
                                     href="/cursos"
-                                    className="bg-blue-600 text-white px-8 py-4 rounded-lg hover:bg-blue-700 transition-all duration-200 font-medium text-center flex items-center justify-center group"
+                                    className="bg-amber-200 text-orange-700 px-8 py-4 rounded-lg hover:bg-amber-300 transition-all duration-200 font-medium text-center flex items-center justify-center group"
                                 >
                                     Ver Cursos Disponíveis
                                     <ArrowRight
@@ -63,7 +62,7 @@ export default function Home() {
                                 </a>
                                 <a
                                     href="/cursos"
-                                    className="border-2 border-blue-600 text-blue-600 px-8 py-4 rounded-lg hover:bg-blue-600 hover:text-white transition-all duration-200 font-medium text-center"
+                                    className="border-2 border-amber-300 text-amber-600 px-8 py-4 rounded-lg hover:bg-amber-300 hover:text-orange-700 transition-all duration-200 font-medium text-center"
                                 >
                                     Saiba Mais
                                 </a>
