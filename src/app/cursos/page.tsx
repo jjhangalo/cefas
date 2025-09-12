@@ -2,20 +2,11 @@
 
 import {highlightedCourse} from "@/mock/courses.mock";
 import Link from "next/link";
-import {Star} from "lucide-react";
 import {testimonials} from "@/mock/testimonials.mock";
 import {CourseCarousel} from "@/components/ui/course";
+import {TestimonialCard} from "@/components/ui/cards";
 
 export default function Courses() {
-    const renderStars = (rating: number) => {
-        return Array.from({length: 5}, (_, index) => (
-            <Star
-                key={index}
-                className={`h-4 w-4 ${index < rating ? "text-yellow-400 fill-current" : "text-gray-300"}`}
-            />
-        ));
-    };
-
     return (
         <div className="min-h-screen">
             <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-30">
@@ -59,24 +50,7 @@ export default function Courses() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {testimonials.map((testimonial) => (
-                            <div
-                                key={testimonial.id}
-                                className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300">
-                                <div className="flex items-center mb-4">
-                                    {renderStars(testimonial.rating)}
-                                </div>
-                                <p className="text-gray-700 mb-4 italic">
-                                    &#34;{testimonial.testimony}&#34;
-                                </p>
-                                <div className="border-t pt-4">
-                                    <h4 className="font-semibold text-gray-900">
-                                        {testimonial.name}
-                                    </h4>
-                                    <p className="text-sm text-blue-600">
-                                        {testimonial.course}
-                                    </p>
-                                </div>
-                            </div>
+                            <TestimonialCard key={testimonial.id} testimonial={testimonial}/>
                         ))}
                     </div>
                 </div>

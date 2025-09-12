@@ -1,28 +1,29 @@
 import Course from "@/type/course";
 import Image from "next/image";
 import Link from "next/link";
-import {memo, useCallback, useRef} from "react";
+import {memo, useRef} from "react";
 import {ChevronLeft, ChevronRight} from "lucide-react";
+import {formatPrice} from "@/util/numbers";
 
 
 export const CourseCardSkeleton = memo(function CourseCardSkeleton() {
     return (
         <div
-            className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden animate-pulse">
+            className="bg-white transition-all duration-300 overflow-hidden animate-pulse">
             <div className="p-1 h-48 w-full">
                 <div
-                    className="bg-gray-200 w-full h-full aspect-square object-cover rounded-md"
+                    className="bg-gray-200 w-full h-full aspect-square object-cover"
                 />
             </div>
 
             <div className="px-3 pb-3 space-y-2">
-                <div className="bg-gray-300 h-5 mr-2  w-full rounded-sm"/>
-                <div className="text-gray-500 bg-gray-300 h-3 w-full rounded-md"/>
-                <div className="text-gray-500 bg-gray-300 h-3 w-4/5 rounded-md"/>
+                <div className="bg-gray-300 h-5 mr-2  w-full"/>
+                <div className="text-gray-500 bg-gray-300 h-3 w-full"/>
+                <div className="text-gray-500 bg-gray-300 h-3 w-4/5"/>
             </div>
 
             <div className="p-3">
-                <div className="bg-gray-300 py-2 mt-auto w-full rounded-lg h-9"/>
+                <div className="bg-gray-300 py-2 mt-auto w-full h-9"/>
             </div>
         </div>
     );
@@ -31,46 +32,38 @@ export const CourseCardSkeleton = memo(function CourseCardSkeleton() {
 export const CourseCard = memo(function CourseCard(
     {course}: { course: Course; }
 ) {
-    const formatPrice: (value: number) => string = useCallback((value: number) => {
-        return Intl.NumberFormat("pt-AO", {
-            style: "currency",
-            currency: "AOA",
-            maximumFractionDigits: 2,
-        }).format(value);
-    }, []);
 
     return (
         <div
-            className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden">
-            <div className="p-1 h-48 w-full">
+            className="flex-none w-60 bg-white card-shape overflow-hidden">
+            <div className="relative h-48 bg-gradient-to-br from-blue-500 to-blue-700">
                 <Image
                     src={course.cover}
-                    width={100}
-                    height={100}
                     alt={course.name}
-                    className="w-full h-full aspect-square object-cover rounded-md"
+                    fill
+                    className="objecto-cover"
+                    onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                    }}
                 />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
             </div>
 
-            <div className="px-5 pb-3">
-                <h3 className="text-6xs text-gray-700 font-bold w-full text-center">{course.name}</h3>
-                <p className="text-gray-500 text-sm clamp-1">
-                    {course.description}
-                </p>
+            <div className="p-6 h-full flex flex-col flex-wrap space-y-2">
+                <div className="flex flex-col flex-wrap">
+                    <h3 className="text-xl font-semibold text-gray-900 line-clamp-2">
+                        {course.name}
+                    </h3>
+                    <p className="text-gray-600 font-medium line-clamp-3">
+                        {course.description}
+                    </p>
+                </div>
 
-                <p className="text-gray-500 text-sm clamp-1">
-                    Preço:
-                    <span className="font-bold">
-                    {` ${formatPrice(course.price)}`}
-                  </span>
-                </p>
-            </div>
-
-            <div className="p-3">
-                <button
-                    className="bg-blue-300 py-2 mt-auto w-full rounded-lg text-gray-800 hover:bg-blue-400 transition-all duration-200">
-                    Saber mais
-                </button>
+                <Link
+                    href={`/cursos/${course.id}`}
+                    className="py-3 px-4 w-full text-center bg-blue-600 text-white card-shape hover:bg-blue-700 transition-colors duration-200 font-medium">
+                    Ver Detalhes
+                </Link>
             </div>
         </div>
     );
@@ -108,12 +101,12 @@ export const CourseCarousel = memo(function CourseCarousel(
                     <div className="hidden md:flex space-x-2">
                         <button
                             onClick={scrollLeft}
-                            className="p-2 rounded-full bg-white shadow-md hover:shadow-lg transition-shadow duration-200 text-gray-600 hover:text-blue-600">
+                            className="p-2 bg-white text-gray-600 hover:text-blue-600">
                             <ChevronLeft className="h-5 w-5"/>
                         </button>
                         <button
                             onClick={scrollRight}
-                            className="p-2 rounded-full bg-white shadow-md hover:shadow-lg transition-shadow duration-200 text-gray-600 hover:text-blue-600">
+                            className="p-2 bg-white text-gray-600 hover:text-blue-600">
                             <ChevronRight className="h-5 w-5"/>
                         </button>
                     </div>
@@ -124,39 +117,7 @@ export const CourseCarousel = memo(function CourseCarousel(
                     className="flex overflow-x-auto scrollbar-hide space-x-6 pb-4"
                     style={{scrollbarWidth: 'none', msOverflowStyle: 'none'}}>
                     {courses.map((course) => (
-                        <div
-                            key={course.id}
-                            className="flex-none w-60 bg-white rounded-lg shadow-md hover:shadow-lg transition-shadow duration-300 overflow-hidden">
-                            <div className="relative h-48 bg-gradient-to-br from-blue-500 to-blue-700">
-                                <Image
-                                    src={course.cover}
-                                    alt={course.name}
-                                    fill
-                                    className="objecto-cover"
-                                    onError={(e) => {
-                                        e.currentTarget.style.display = 'none';
-                                    }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent"/>
-                            </div>
-
-                            <div className="p-6 h-full flex flex-col flex-wrap space-y-2">
-                                <div className="flex flex-col flex-wrap">
-                                    <h3 className="text-xl font-semibold text-gray-900 line-clamp-2">
-                                        {course.name}
-                                    </h3>
-                                    <p className="text-gray-600 font-medium line-clamp-3">
-                                        {course.description}
-                                    </p>
-                                </div>
-
-                                <Link
-                                    href={`/cursos/${course.id}`}
-                                    className="py-3 px-4 w-full text-center bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors duration-200 font-medium">
-                                    Ver Detalhes
-                                </Link>
-                            </div>
-                        </div>
+                        <CourseCard key={course.id} course={course}/>
                     ))}
                 </div>
 
