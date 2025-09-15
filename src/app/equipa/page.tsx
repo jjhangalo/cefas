@@ -14,7 +14,7 @@ export default function Team() {
     return (
         <div className="min-h-screen bg-gray-50">
             {/* Hero Section */}
-            <section className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-20">
+            <section className="bg-gradient-to-r from-amber-100 to-amber-200 text-orange-700 py-20">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h1 className="text-4xl md:text-6xl font-bold mb-6">
                         Nossa Equipa
@@ -43,7 +43,7 @@ export default function Team() {
                                 key={member.id}
                                 className="bg-gray-50 rounded-lg shadow-lg p-6 text-center hover:shadow-xl transition-shadow duration-300"
                             >
-                                <div className="relative w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-blue-600">
+                                <div className="relative w-32 h-32 mx-auto mb-4 rounded-full overflow-hidden border-4 border-orange-700">
                                     <Image
                                         src={member.image}
                                         alt={member.name}
@@ -54,7 +54,7 @@ export default function Team() {
                                 <h3 className="text-xl font-semibold text-gray-900 mb-1">
                                     {member.name}
                                 </h3>
-                                <p className="text-blue-600 font-medium mb-3">
+                                <p className="text-orange-700 font-medium mb-3">
                                     {member.role}
                                 </p>
                                 <p className="text-gray-700 text-sm">
@@ -67,7 +67,7 @@ export default function Team() {
             </section>
 
             {/* Call to Action */}
-            <section className="py-20 bg-blue-600 text-white">
+            <section className="py-20 bg-orange-700 text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
                     <h2 className="text-3xl md:text-4xl font-bold mb-6">
                         Junte-se à Nossa Equipa
@@ -79,7 +79,7 @@ export default function Team() {
                         href="/contacto" // Assuming a contact page exists or will be created
                         className="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors duration-200"
                     >
-                        Fale Conosco
+                        Fale Connosco
                     </Link>
                 </div>
             </section>
