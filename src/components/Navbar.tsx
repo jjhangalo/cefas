@@ -44,12 +44,12 @@ export default function Example() {
 
                     {/* CTA Button */}
                     <div className="hidden md:block">
-                        <a
+                        <Link
                             href="#"
-                            className="primary-button px-6 py-2 rounded-lg transition-colors duration-200 font-medium"
+                            className="primary-button px-6 py-3 rounded-lg transition-colors duration-200 font-medium"
                         >
-                            Começar
-                        </a>
+                            Fale connosco
+                        </Link>
                     </div>
 
                     {/* Mobile menu button */}
