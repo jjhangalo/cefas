@@ -13,7 +13,7 @@ lint-test-job:
   stage: test
   image: node:18
   script:
-    - npm ci --cache .npm --prefer-offline
+    - npm install --cache .npm
     - npm run lint
   cache:
     key: "$CI_COMMIT_REF_SLUG"
