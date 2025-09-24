@@ -1,5 +1,4 @@
 stages:
-  - build
   - test
   - deploy
 
@@ -10,31 +9,17 @@ cache:
 variables:
   NODE_ENV: "production"
 
-build-job:
-  stage: build
+lint-test-job:
+  stage: test
   image: node:18
   script:
-    - npm install --cache .npm
-    - npm run build
-  artifacts:
-    paths:
-      - dist/
-      - node_modules/
-    expire_in: 1 hour
+    - npm ci --cache .npm --prefer-offline
+    - npm run lint
   cache:
     key: "$CI_COMMIT_REF_SLUG"
     paths:
       - node_modules/
       - .npm/
-
-lint-test-job:
-  stage: test
-  image: node:18
-  dependencies:
-    - build-job
-  script:
-    npm run lint
-  coverage: '/Lines\s*:\s*(\d+\.\d+)%/'
 
 deploy-job:
   stage: deploy
@@ -46,5 +31,3 @@ deploy-job:
     - vercel deploy --prod --token=$VERCEL_TOKEN
   rules:
     - if: $CI_COMMIT_REF_NAME == "main"
-  dependencies:
-    - build-job
