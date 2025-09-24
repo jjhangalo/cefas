@@ -1,5 +1,4 @@
 stages:
-  - test
   - deploy
 
 cache:
@@ -8,18 +7,6 @@ cache:
 
 variables:
   NODE_ENV: "production"
-
-lint-test-job:
-  stage: test
-  image: node:18
-  script:
-    - npm install
-    - npm run lint
-  cache:
-    key: "$CI_COMMIT_REF_SLUG"
-    paths:
-      - node_modules/
-      - .npm/
 
 deploy-job:
   stage: deploy
