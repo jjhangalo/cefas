@@ -1,0 +1,20 @@
+stages:
+  - deploy
+
+cache:
+  paths:
+    - node_modules/
+
+variables:
+  NODE_ENV: "production"
+
+deploy-job:
+  stage: deploy
+  image: node:18
+  environment: production
+  script:
+    - npm install -g vercel
+    - vercel pull --yes --environment=production --token=$VERCEL_TOKEN
+    - vercel deploy --prod --token=$VERCEL_TOKEN
+  rules:
+    - if: $CI_COMMIT_REF_NAME == "main"
