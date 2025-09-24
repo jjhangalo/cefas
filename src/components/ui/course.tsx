@@ -1,12 +1,11 @@
 import Course from "@/type/course";
 import Image from "next/image";
 import Link from "next/link";
-import {memo, useCallback, useRef} from "react";
+import {memo, useRef} from "react";
 import {ChevronLeft, ChevronRight} from "lucide-react";
-import {formatPrice} from "@/util/numbers";
-import {wait} from "next/dist/lib/wait";
 
 
+// noinspection JSUnusedGlobalSymbols
 export const CourseCardSkeleton = memo(function CourseCardSkeleton() {
     return (
         <div

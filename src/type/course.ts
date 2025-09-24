@@ -1,3 +1,5 @@
+import Teacher from "./teacher";
+
 export default interface Course {
     id: number;
     name: string;
